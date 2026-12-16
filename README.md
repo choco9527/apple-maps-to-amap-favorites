@@ -1,6 +1,32 @@
 # Apple Maps to Amap Favorites
 
-一个本地 Codex 技能，用于把 Apple Maps 分享链接中的地点转入高德地图收藏夹。
+一个遵循 [Agent Skills](https://agentskills.io/) 格式的技能，用于把 Apple Maps 分享链接中的地点转入高德地图收藏夹。
+
+## 安装
+
+安装 Node.js 和 Git 后，在终端执行，按提示选择使用的 Agent。
+
+```bash
+npx skills add choco9527/apple-maps-to-amap-favorites -g
+```
+
+去掉 `-g` 仅安装到当前项目。也可以指定一个客户端，任选一行。
+
+```bash
+npx skills add choco9527/apple-maps-to-amap-favorites -g -a claude-code
+npx skills add choco9527/apple-maps-to-amap-favorites -g -a cursor
+npx skills add choco9527/apple-maps-to-amap-favorites -g -a codex
+```
+
+查看 [Skills CLI 支持列表](https://github.com/vercel-labs/skills)。若客户端未列出，可下载仓库 ZIP，解压后将含 SKILL.md 的整个目录命名为 `apple-maps-to-amap-favorites`，放入客户端的技能目录。也可让支持本地文件的 Agent 直接读取 SKILL.md。
+
+## 开始使用
+
+新开会话，发送以下请求并替换链接。
+
+> 把这份苹果地图指南里的地点导入高德「旅行」收藏夹。先核对分店和地址，无法确定的列给我。<苹果地图分享链接>
+
+需要 Python 3.9+。写入需要 Agent 能操作已登录高德的浏览器。没有浏览器工具时只能提取清单和辅助核对。下方脚本不会自行写入收藏夹。
 
 ## 功能
 
@@ -10,18 +36,9 @@
 - 引导 Agent 在高德地图中逐条匹配、标记歧义或缺失，再写入指定收藏夹。
 - 提供收藏夹结果比对脚本，核对缺失、额外和模糊匹配项。
 
-高德地图没有公开的个人收藏夹写入 API，因此最终写入步骤通过浏览器完成。
+## 手动运行脚本
 
-## 使用
-
-把整个目录放到 Codex 本地技能目录：
-
-```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R apple-maps-to-amap-favorites "${CODEX_HOME:-$HOME/.codex}/skills/"
-```
-
-解析 Apple Maps 链接：
+在包含 SKILL.md 的目录运行，替换 APPLE_MAPS_URL。
 
 ```bash
 python3 scripts/extract_apple_maps.py "APPLE_MAPS_URL" --out /tmp/apple-places.json
@@ -38,7 +55,7 @@ python3 scripts/compare_places.py /tmp/apple-places.json /tmp/amap-folder-names.
 ## 依赖
 
 - Python 3.9+
-- 可选：`bsk` 浏览器技能 CLI 和已登录的 Chrome，用于 Apple Maps 页面渲染及高德收藏夹操作。
+- 可选：`bsk` 或其他浏览器自动化工具，用于 Apple Maps 页面渲染及高德收藏夹操作。
 - 不依赖第三方 Python 包。
 
 ## 安全边界

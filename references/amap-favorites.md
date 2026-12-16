@@ -1,35 +1,6 @@
 # Amap Favorites Browser Notes
 
-Use `bsk` with the existing Chrome profile. The observed binary is:
-
-```text
-/Users/choco/.dsh/argo-data/tools/browserskill/darwin-arm64/current/bsk
-```
-
-Discover the current browser instance instead of assuming an old ID:
-
-```bash
-/Users/choco/.dsh/argo-data/tools/browserskill/darwin-arm64/current/bsk status --json
-```
-
-## Apple Maps guide extraction
-
-Open the guide in a background Agent Window:
-
-```bash
-BSK=/Users/choco/.dsh/argo-data/tools/browserskill/darwin-arm64/current/bsk
-$BSK open "$APPLE_MAPS_URL" --browser "$BROWSER_ID" --scope apple-maps-import --no-focus --wait-until domcontentloaded --json
-```
-
-If the page reports more places than the initial DOM contains, scroll the guide
-list in small steps until the rendered count stabilizes. Save the rendered DOM:
-
-```bash
-$BSK get-html --session "$SESSION_ID" --out /tmp/apple-guide-rendered.html --json
-python3 scripts/extract_apple_maps.py /tmp/apple-guide-rendered.html --out /tmp/apple-places.json
-```
-
-Close the session when extraction is complete.
+Use the host browser to open the guide, scroll its list and export the rendered HTML. If export is unavailable, collect visible place names and addresses and check the total before matching. Wait for all entries to load. If the displayed total does not match, report the incomplete extraction.
 
 ## Amap search and matching
 

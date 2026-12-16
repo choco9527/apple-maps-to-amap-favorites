@@ -6,8 +6,10 @@ description: Import places from a shared Apple Maps guide or place link into an 
 # Apple Maps to Amap Favorites
 
 Transfer places from an Apple Maps share link into an existing Amap favorites
-folder. Amap has no supported API for personal favorites, so the final import
-is a browser workflow.
+folder. Resolve scripts and references relative to this SKILL.md. Use a private
+temporary directory for each run in place of /tmp in examples. Use the host's
+browser tools. Without browser access, return a preview and identify
+any missing entries. Never claim an import without reading back the folder.
 
 ## Inputs
 
@@ -28,7 +30,7 @@ write into an unrelated folder by default.
 
    The script accepts a URL or a saved HTML file. Apple Maps may lazily render
    only the first 20 guide entries. If `complete` is false, open the guide with
-   `bsk`, scroll until the rendered place count reaches `expected_count`, save
+   the available browser, scroll until the rendered place count reaches `expected_count`, save
    the rendered HTML, and rerun the script on that file.
 
 2. Normalize and review before writing:
@@ -69,7 +71,7 @@ write into an unrelated folder by default.
 
 ## Safety
 
-- Use the existing Chrome login through `bsk`; never copy cookies or use a
+- Use the user-approved signed-in browser session; never copy cookies or use a
   different account without the user's explicit instruction.
 - Do not delete or move unrelated favorites.
 - Stop on login loss, CAPTCHA, rate limiting, or a count mismatch.
