@@ -1,0 +1,3 @@
+interface:
+  display_name: "Apple Maps to Amap Favorites"
+  short_description: "把 Apple Maps 指南地点转入高德收藏夹"
